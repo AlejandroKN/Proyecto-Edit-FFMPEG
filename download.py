@@ -675,7 +675,7 @@ class FFmpegEditorPro(AppBase):
         self.lbl_filtro = ctk.CTkLabel(self.frame_filtros, text="Filtro:", font=("Consolas", 12, "bold"))
         self.lbl_filtro.pack(side="left", padx=5)
 
-        self.filtro_selector = ctk.CTkOptionMenu(self.frame_filtros, values=["Ninguno", "Espejo Horizontal", "VR", "HD", "Unir"], variable=self.var_filtro, font=("Arial", 11, "bold"), width=150, command=self.al_cambiar_filtro)
+        self.filtro_selector = ctk.CTkOptionMenu(self.frame_filtros, values=["Ninguno", "Espejo Horizontal", "VR", "HD", "Unir" , "linea 678"], variable=self.var_filtro, font=("Arial", 11, "bold"), width=150, command=self.al_cambiar_filtro)
         self.filtro_selector.pack(side="left")
 
         self.lbl_i_filtro = ctk.CTkLabel(self.frame_filtros, text="ℹ", font=("Consolas", 10, "bold"), cursor="hand2")
@@ -740,7 +740,7 @@ class FFmpegEditorPro(AppBase):
         if filtro_seleccionado in ["Ninguno", "Espejo Horizontal"]:
             self.frame_radios_normal.pack(side="left", anchor="w")
             if self.var_metodo.get() not in ["Normal", "Rapido", "Preciso"]:
-                self.var_metodo.set("Normal")
+                self.var_metodo.set("Preciso")
                 
             self.frame_radios_alcance_unir.pack_forget()
             self.frame_radios_alcance.pack(side="left")
@@ -1646,7 +1646,7 @@ class FFmpegEditorPro(AppBase):
             self.consola.configure(state="disabled")
         self.after(0, _update_log)
 
-    def actualizar_porcentaje_ui(self, porc_gral_str, porc_indiv_str="", idx=0, total=0):
+    def actualizar_porcentaje_ui(self, porc_gral_str, porc_indiv_str="", idx=0, total=0): #Porcentaje
         self.lbl_progreso_total.configure(text=f"Global: {porc_gral_str}")
         
         if hasattr(self, 'lbl_progreso_indiv') and self.lbl_progreso_indiv.winfo_exists():
@@ -2136,7 +2136,7 @@ class FFmpegEditorPro(AppBase):
         hilo = threading.Thread(target=self.ejecutar_lote_ffmpeg, args=(tareas_a_procesar, duracion_esperada_total), daemon=True)
         hilo.start()
 
-    def ejecutar_lote_ffmpeg(self, tareas, duracion_total):
+    def ejecutar_lote_ffmpeg(self, tareas, duracion_total): #Ventana de Comando
         self.cancel_requested = False
         errores = 0
         archivos_creados = []
